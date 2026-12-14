@@ -244,3 +244,12 @@ img[data-framer-name="Pill image"] { object-fit: cover !important; object-positi
   .cb-basket-btn { padding: 6px 7px !important; margin-left: 4px !important; }
   [data-framer-name="Phone"] a:not(.cb-basket-btn) { font-size: 12px !important; padding: 7px 9px !important; white-space: nowrap !important; }
 }
+
+/* v13: phone header fits 375px effective width too */
+@media (max-width: 640px) {
+  [data-framer-name="Phone"] { padding-left: 8px !important; padding-right: 8px !important; gap: 4px !important; }
+  .cb-logo span { font-size: 12px !important; }
+  .cb-logo small { font-size: 5.5px !important; letter-spacing: .12em !important; }
+  .cb-basket-btn { padding: 6px 6px !important; margin-left: 3px !important; }
+  [data-framer-name="Phone"] a:not(.cb-basket-btn) { font-size: 11.5px !important; padding: 7px 8px !important; }
+}
