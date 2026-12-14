@@ -209,3 +209,23 @@ section[data-framer-name="Message 1"] * { line-height: 1.35 !important; }
   .cb-wa-float { width: 54px !important; height: 54px !important; padding: 0 !important; border-radius: 50% !important; font-size: 0 !important; justify-content: center !important; }
   .cb-wa-float svg { width: 26px !important; height: 26px !important; }
 }
+
+/* v9: pills filled photos; phone header logo fully visible, no overlap */
+[data-framer-name="Pill image"] img { object-fit: cover !important; object-position: center !important; background: none !important; }
+@media (max-width: 640px) {
+  .cb-logo { display: inline-flex !important; align-items: center !important; gap: 7px !important; width: fit-content !important; max-width: 132px !important; }
+  .cb-logo img { width: 32px !important; height: 32px !important; flex: none !important; }
+  .cb-logo span { font-size: 14px !important; line-height: 1.05 !important; white-space: nowrap !important; }
+  .cb-logo small { display: block !important; font-size: 7.5px !important; letter-spacing: .2em !important; margin-top: 2px !important; }
+  [data-framer-name="Phone"] a { padding: 9px 12px !important; }
+  .cb-basket-btn { flex: none !important; margin-left: 6px !important; }
+}
+
+@media (max-width: 640px) {
+  [data-framer-name="Phone"] { padding-left: 12px !important; padding-right: 12px !important; gap: 6px !important; }
+  [data-framer-name="Phone"] a:not(.cb-basket-btn) { font-size: 13px !important; padding: 8px 10px !important; }
+  .cb-logo img { width: 28px !important; height: 28px !important; }
+  .cb-logo span { font-size: 13px !important; }
+  .cb-logo small { font-size: 6.5px !important; letter-spacing: .16em !important; }
+  .cb-basket-btn { padding: 7px 8px !important; }
+}
