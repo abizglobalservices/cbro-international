@@ -229,3 +229,18 @@ section[data-framer-name="Message 1"] * { line-height: 1.35 !important; }
   .cb-logo small { font-size: 6.5px !important; letter-spacing: .16em !important; }
   .cb-basket-btn { padding: 7px 8px !important; }
 }
+
+/* v12: pill img is the img itself; tighter phone header for real font widths; product title word breaks */
+img[data-framer-name="Pill image"] { object-fit: cover !important; object-position: center !important; width: 100% !important; height: 100% !important; }
+[data-framer-name="Product name"] * { overflow-wrap: normal !important; word-break: normal !important; hyphens: none !important; }
+@media (max-width: 809px) {
+  [data-framer-name="Product name"] h1, [data-framer-name="Product name"] h2 { font-size: clamp(32px, 10.5vw, 54px) !important; line-height: 1.08 !important; }
+}
+@media (max-width: 640px) {
+  [data-framer-name="Phone"] { padding-left: 10px !important; padding-right: 10px !important; gap: 5px !important; }
+  .cb-logo img { width: 26px !important; height: 26px !important; }
+  .cb-logo span { font-size: 12.5px !important; }
+  .cb-logo small { font-size: 6px !important; letter-spacing: .14em !important; }
+  .cb-basket-btn { padding: 6px 7px !important; margin-left: 4px !important; }
+  [data-framer-name="Phone"] a:not(.cb-basket-btn) { font-size: 12px !important; padding: 7px 9px !important; white-space: nowrap !important; }
+}
