@@ -160,3 +160,33 @@ section[data-framer-name="Message 1"] [data-framer-name="Next"]{cursor:pointer}
   [data-framer-name="Rotating ring"]{animation:none}
   html{scroll-behavior:auto}
 }
+
+/* Phone header: keep menu, logo, basket and quote button inside 390px */
+@media (max-width: 640px) {
+  .cb-logo img { width: 34px !important; height: 34px !important; }
+  .cb-logo .cb-logo-text { font-size: 15px !important; }
+  .cb-logo .cb-logo-text small { display: none !important; }
+  .cb-basket-btn { font-size: 0 !important; padding: 8px 10px !important; gap: 6px !important; }
+  .cb-basket-btn .cb-basket-count { font-size: 12px !important; }
+  .cb-basket-btn svg { width: 18px !important; height: 18px !important; }
+  section[data-framer-name="Message 1"] { font-size: 10.5px !important; letter-spacing: .04em !important; }
+}
+
+/* Catalog search: full-width row above chips, placeholder fully visible */
+.cb-search-wrap { width: 100% !important; max-width: 560px; margin: 0 auto 18px; }
+#cb-search { width: 100% !important; box-sizing: border-box; }
+
+/* Catalog toolbar full width; breadcrumb wraps on small screens */
+[data-framer-name="Toolbar"] { width: 100% !important; }
+.cb-search { width: 100% !important; max-width: 560px !important; margin: 0 auto 18px !important; }
+[data-framer-name="Breadcrumb"] { flex-wrap: wrap !important; row-gap: 4px !important; }
+[data-framer-name="Breadcrumb"] * { white-space: normal !important; }
+
+/* Search sized to viewport; breadcrumb items may shrink and wrap */
+.cb-search { width: min(560px, calc(100vw - 32px)) !important; }
+[data-framer-name="Breadcrumb"] > * { min-width: 0 !important; }
+[data-framer-name="Breadcrumb"] [data-framer-component-type="RichTextContainer"] { width: auto !important; min-width: 0 !important; overflow-wrap: break-word !important; }
+
+/* Breadcrumb: nothing may exceed the row width */
+[data-framer-name="Breadcrumb"] * { max-width: 100% !important; overflow-wrap: anywhere !important; }
+[data-framer-name="Breadcrumb"] p, [data-framer-name="Breadcrumb"] span { width: auto !important; }

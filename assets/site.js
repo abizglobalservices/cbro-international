@@ -408,7 +408,14 @@
             else badge.remove();
           }
           var info = a.querySelector('[data-framer-name="Info"]');
-          if (info && !info.querySelector(".cb-enquire")) {
+          var existing = info ? info.querySelector(".cb-enquire") : null;
+          if (existing) {
+            existing.setAttribute("aria-label", "Add " + p.code + " to enquiry basket");
+            existing.setAttribute("data-id", p.id); existing.setAttribute("data-code", p.code);
+            existing.setAttribute("data-name", p.name); existing.setAttribute("data-category", p.category);
+            existing.setAttribute("data-image", p.image); existing.textContent = "Enquire";
+            existing.classList.remove("added");
+          } else if (info) {
             var span = document.createElement("span");
             span.className = "cb-enquire"; span.setAttribute("role", "button"); span.setAttribute("tabindex", "0");
             span.setAttribute("aria-label", "Add " + p.code + " to enquiry basket");
