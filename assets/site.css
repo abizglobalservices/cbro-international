@@ -190,3 +190,22 @@ section[data-framer-name="Message 1"] [data-framer-name="Next"]{cursor:pointer}
 /* Breadcrumb: nothing may exceed the row width */
 [data-framer-name="Breadcrumb"] * { max-width: 100% !important; overflow-wrap: anywhere !important; }
 [data-framer-name="Breadcrumb"] p, [data-framer-name="Breadcrumb"] span { width: auto !important; }
+
+/* v8 fixes from live verification */
+#cb-grid > * { grid-column: auto !important; width: 100% !important; min-width: 0 !important; }
+.cb-prod-card [data-framer-name="Image"] { background: #eef3fb !important; }
+[data-framer-name="Pill image"] { background: #e8f0fa !important; overflow: hidden !important; }
+[data-framer-name="Pill image"] img { object-fit: contain !important; object-position: center !important; background: #e8f0fa !important; }
+[data-framer-name="Chips row"] { align-items: flex-start !important; max-width: 100% !important; box-sizing: border-box !important; }
+[data-framer-name="Chips row"] > a { flex: none !important; }
+[data-framer-name="Chips list"] { flex-wrap: wrap !important; max-width: 100% !important; }
+section[data-framer-name="Message 1"] { height: auto !important; min-height: 40px !important; padding-top: 9px !important; padding-bottom: 9px !important; }
+section[data-framer-name="Message 1"] * { line-height: 1.35 !important; }
+.cb-logo { width: auto !important; flex: none !important; }
+[data-framer-name="Product name"] * { letter-spacing: -0.01em !important; }
+@media (max-width: 809px) {
+  [data-framer-name="Swatches"] { flex-wrap: wrap !important; }
+  [data-framer-name="Swatches"] > * { flex: 1 1 44% !important; min-width: 0 !important; }
+  .cb-wa-float { width: 54px !important; height: 54px !important; padding: 0 !important; border-radius: 50% !important; font-size: 0 !important; justify-content: center !important; }
+  .cb-wa-float svg { width: 26px !important; height: 26px !important; }
+}
