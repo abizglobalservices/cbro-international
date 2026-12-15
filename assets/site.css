@@ -288,3 +288,13 @@ header [data-framer-name="Nav"] a:hover::after { width: 100% !important; }
   .cb-prod-card:hover, [data-framer-name="See all card"]:hover { transform: none !important; }
   .cb-prod-card:hover [data-framer-name="Image"] img, [data-framer-name="Project card"]:hover [data-framer-name="Cover"] img, [data-framer-name="Gallery and info"]:hover [data-framer-name="Main image"] img { transform: none !important; }
 }
+
+/* v15: search clear, announcement chevrons, curtain cleanup */
+#cb-search::-webkit-search-cancel-button, #cb-search::-webkit-search-decoration { -webkit-appearance: none !important; appearance: none !important; display: none !important; }
+.cb-search { position: relative !important; }
+.cb-search-clear { position: absolute !important; right: 10px !important; top: 50% !important; transform: translateY(-50%) !important; width: 30px !important; height: 30px !important; border: none !important; border-radius: 50% !important; background: var(--cb-porc) !important; color: var(--cb-ink) !important; font-size: 18px !important; line-height: 1 !important; cursor: pointer !important; align-items: center !important; justify-content: center !important; }
+.cb-search-clear:hover { background: var(--cb-ink) !important; color: #fff !important; }
+section[data-framer-name="Message 1"] [data-framer-name="Previous"], section[data-framer-name="Message 1"] [data-framer-name="Next"] { color: #fff !important; opacity: .85 !important; cursor: pointer !important; }
+section[data-framer-name="Message 1"] [data-framer-name="Previous"]:hover, section[data-framer-name="Message 1"] [data-framer-name="Next"]:hover { opacity: 1 !important; }
+section[data-framer-name="Message 1"] svg, section[data-framer-name="Message 1"] svg use { color: #fff !important; fill: #fff !important; stroke: #fff !important; }
+section[data-framer-name="Message 1"] svg { --1m973uw: #fff !important; }

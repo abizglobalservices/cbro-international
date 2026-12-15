@@ -124,6 +124,7 @@
       if (item.kind === "curtain") {
         el.style.transition = "transform 1s " + EASE + " " + (120 + delay) + "ms";
         el.style.transform = "translateY(102%)";
+        setTimeout(function () { el.style.visibility = "hidden"; }, 1250 + delay);
       } else revealEl(el, delay);
       if (el.hasAttribute("data-cb-count")) animateCount(el);
       el.querySelectorAll("[data-cb-count]").forEach(animateCount);
@@ -381,7 +382,16 @@
     var params = new URLSearchParams(window.location.search);
     var state = { cat: params.get("cat") || "All", q: params.get("q") || "", shown: 24 };
     var search = document.querySelector("#cb-search"), showing = document.querySelector("#cb-showing"),
-        moreBtn = document.querySelector("#cb-loadmore"), empty = document.querySelector("#cb-empty"),
+        clearBtn = null;
+    if (search && search.parentElement) {
+      clearBtn = document.createElement("button");
+      clearBtn.type = "button"; clearBtn.className = "cb-search-clear"; clearBtn.textContent = "\u00d7";
+      clearBtn.setAttribute("aria-label", "Clear search"); clearBtn.style.display = "none";
+      search.parentElement.appendChild(clearBtn);
+      clearBtn.addEventListener("click", function () { search.value = ""; clearBtn.style.display = "none"; search.dispatchEvent(new Event("input", { bubbles: true })); search.focus(); });
+      search.addEventListener("input", function () { clearBtn.style.display = search.value ? "flex" : "none"; });
+    }
+    var moreBtn = document.querySelector("#cb-loadmore"), empty = document.querySelector("#cb-empty"),
         catview = document.querySelector("#cb-catview");
     if (search && state.q) search.value = state.q;
     function setNamedText(root, name, val) {
