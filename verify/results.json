@@ -1,0 +1,147 @@
+[
+ {
+  "check": "home loads, hero visible",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "home horizontal overflow none",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "home featured cards visible after scroll",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "home stats counted 478",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "rooms preview caption updates on hover",
+  "pass": true,
+  "detail": "DRESSING PLIERS \u2014 26 INSTRUMENTS"
+ },
+ {
+  "check": "catalog renders 24 cards first page",
+  "pass": true,
+  "detail": "cards=24"
+ },
+ {
+  "check": "catalog showing text",
+  "pass": true,
+  "detail": "Showing 24 of 478 instruments"
+ },
+ {
+  "check": "catalog search CB-410 filters",
+  "pass": true,
+  "detail": "cards=1"
+ },
+ {
+  "check": "catalog chip Forceps 21",
+  "pass": true,
+  "detail": "Showing 21 of 21 instruments"
+ },
+ {
+  "check": "enquire adds to basket count 1",
+  "pass": true,
+  "detail": "count=1"
+ },
+ {
+  "check": "category page 28 cards",
+  "pass": true,
+  "detail": "cards=28"
+ },
+ {
+  "check": "product page CB-079 + price on request",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "product featured badge",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "product add to basket count 2",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "basket shows 2 items",
+  "pass": true,
+  "detail": "items=2"
+ },
+ {
+  "check": "applications index 4 cards",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "application detail 77 instruments",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "about standards",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "contact form fields",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "catalog PDF 200",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "desktop JS errors none (local resource blocks excluded)",
+  "pass": true,
+  "detail": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED; Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED; Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+ },
+ {
+  "check": "mobile home hero visible",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "mobile no horizontal overflow",
+  "pass": true,
+  "detail": "390"
+ },
+ {
+  "check": "mobile featured visible after scroll",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "mobile menu opens",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "mobile catalog cards",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "mobile catalog no overflow",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "mobile product no overflow",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "mobile JS errors none",
+  "pass": true,
+  "detail": ""
+ }
+]

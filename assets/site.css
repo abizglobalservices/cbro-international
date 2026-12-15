@@ -306,3 +306,11 @@ section[data-framer-name="Message 1"] svg { --1m973uw: #fff !important; }
 [data-framer-name="Workshop image"] img { transform: scale(1.01) !important; }
 [data-framer-name="Rotating ring"] { will-change: transform !important; }
 [data-framer-name="Marquee"] ul.cb-revealed { transform: none; }
+
+/* v17: notch title must fit beside the arrow at real font widths */
+[data-framer-name="Notch"] [data-framer-name="Title"] { flex: 1 1 auto !important; min-width: 0 !important; }
+[data-framer-name="Notch"] [data-framer-name="Title"] :is(h1,h2,h3,p,span) { font-size: clamp(15px, 3.4vw, 30px) !important; line-height: 1.15 !important; }
+[data-framer-name="Notch"] { gap: 12px !important; }
+@media (max-width: 809px) {
+  [data-framer-name="Notch"] { left: 12px !important; right: 12px !important; width: auto !important; padding-top: 12px !important; padding-bottom: 12px !important; }
+}
