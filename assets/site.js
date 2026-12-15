@@ -76,11 +76,15 @@
   function fullyInView(el) {
     var r = el.getBoundingClientRect(), vh = window.innerHeight || document.documentElement.clientHeight;
     if (!r.width && !r.height) return false;
-    if (r.height > vh) return r.top < vh * 0.4 && r.bottom > vh * 0.4;
+    if (r.height > vh) return r.top <= 2 && r.bottom >= vh - 2;
     return r.top >= -2 && r.bottom <= vh + 2;
   }
+  function visibleFraction(r, vh) {
+    var vis = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+    return r.height > 0 ? vis / r.height : 0;
+  }
   function revealEl(el, delay) {
-    var mobile = window.innerWidth <= 809, dur = mobile ? ".5s" : ".9s";
+    var mobile = window.innerWidth <= 809, dur = mobile ? ".65s" : ".9s";
     el.style.transition = "opacity " + dur + " " + EASE + " " + (delay || 0) + "ms, transform " + dur + " " + EASE + " " + (delay || 0) + "ms, filter " + dur + " " + EASE + " " + (delay || 0) + "ms";
     el.classList.add("cb-revealed");
   }
@@ -96,14 +100,22 @@
       if (item.done) return;
       var el = item.el, r = el.getBoundingClientRect();
       if (!r.width && !r.height) return;
+      if (r.bottom <= 0) {
+        item.done = true;
+        if (item.kind === "curtain") { el.style.transition = "none"; el.style.transform = "translateY(102%)"; }
+        else { el.style.transition = "none"; el.classList.add("cb-revealed"); }
+        if (el.hasAttribute("data-cb-count")) animateCount(el);
+        el.querySelectorAll("[data-cb-count]").forEach(animateCount);
+        return;
+      }
       var inView = r.bottom > 0 && r.top < vh;
-      if (!inView) return;
-      if (!item.seenAt) item.seenAt = now;
-      var ready = false;
-      if (item.kind === "curtain") ready = fullyInView(el.parentElement || el) || (mobile && r.top < vh * 0.8);
-      else if (item.kind === "card") ready = mobile ? (r.top < vh * 0.85 && r.bottom > vh * 0.08) : fullyInView(el);
-      else ready = r.top < vh * 0.92;
-      if (!ready && now - item.seenAt > (mobile ? 750 : 1900)) ready = true;
+      if (!inView) { item.fracSince = 0; return; }
+      var ready = item.kind === "curtain" ? fullyInView(el.parentElement || el) : fullyInView(el);
+      if (!ready) {
+        var frac = visibleFraction(item.kind === "curtain" && el.parentElement ? el.parentElement.getBoundingClientRect() : r, vh);
+        if (frac >= 0.9) { if (!item.fracSince) item.fracSince = now; if (now - item.fracSince > 1200) ready = true; }
+        else item.fracSince = 0;
+      }
       if (!ready) return;
       item.done = true;
       var key = item.kind;
@@ -138,6 +150,8 @@
     document.querySelectorAll("[style]").forEach(function (el) {
       var s = el.getAttribute("style") || "";
       if (/opacity:\s*0\.001/.test(s) || /opacity:\s*0(?![\d.])/.test(s)) registerReveal(el);
+      var m = s.match(/transform:\s*translateY\((\d+)px\)/);
+      if (m && parseInt(m[1], 10) >= 16 && (el.getAttribute("data-framer-name") || "") !== "Curtain") registerReveal(el);
     });
     document.querySelectorAll(".cb-prod-card,[data-cb-card]").forEach(function (el) { registerReveal(el, "card"); });
     if ("IntersectionObserver" in window) {
@@ -146,18 +160,7 @@
     }
     window.addEventListener("scroll", checkReveals, { passive: true });
     window.addEventListener("resize", checkReveals);
-    setTimeout(checkReveals, 200); setInterval(checkReveals, 450);
-    setTimeout(function () {
-      var vh = window.innerHeight || document.documentElement.clientHeight;
-      revealItems.forEach(function (item) {
-        if (item.done) return;
-        var r = item.el.getBoundingClientRect();
-        if ((r.width || r.height) && r.bottom > 0 && r.top < vh) {
-          item.done = true;
-          if (item.kind === "curtain") item.el.style.transform = "translateY(102%)"; else revealEl(item.el, 0);
-        }
-      });
-    }, 4000);
+    setTimeout(checkReveals, 200); setInterval(checkReveals, 300);
   });
 
   /* ---------- Announcement bar ---------- */
