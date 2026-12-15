@@ -302,8 +302,8 @@ section[data-framer-name="Message 1"] svg { --1m973uw: #fff !important; }
 /* v16: workshop arrow inset, edge bleed, ring visibility */
 [data-framer-name="Notch"] { padding-right: 14px !important; }
 [data-framer-name="Arrow button"] { flex: none !important; }
-[data-framer-name="Workshop image"] { background: #101010 !important; }
-[data-framer-name="Workshop image"] img { transform: scale(1.01) !important; }
+[data-framer-name="Workshop image"] { background: #f2f2ef !important; }
+[data-framer-name="Workshop image"] img { transform: scale(1.03) !important; }
 [data-framer-name="Rotating ring"] { will-change: transform !important; }
 [data-framer-name="Marquee"] ul.cb-revealed { transform: none; }
 
