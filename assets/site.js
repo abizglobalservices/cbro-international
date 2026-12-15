@@ -90,6 +90,7 @@
   }
   function registerReveal(el, kind) {
     if (!el || el.dataset.cbRegistered) return;
+    if (el.closest && (el.closest('[data-framer-name="Marquee"]') || el.closest('[data-framer-name="Rotating ring"]') || el.closest('[data-framer-name="Round badge"]'))) return;
     el.dataset.cbRegistered = "1"; el.classList.add("cb-reveal");
     revealItems.push({ el: el, kind: kind || (isCardEl(el) ? "card" : "appear"), seenAt: 0, done: false });
   }

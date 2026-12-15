@@ -102,7 +102,7 @@ section[data-framer-name="Message 1"] [data-framer-name="Next"]{cursor:pointer}
 /* Marquee */
 [data-framer-name="Marquee"]{overflow:hidden}
 [data-framer-name="Marquee"] ul{opacity:1!important;width:max-content!important;animation:cb-ticker 30s linear infinite}
-[data-framer-name="Marquee"]:hover ul{animation-play-state:paused}
+
 @keyframes cb-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 /* Rotating badge ring */
 [data-framer-name="Rotating ring"]{animation:cb-spin 18s linear infinite}
@@ -298,3 +298,11 @@ section[data-framer-name="Message 1"] [data-framer-name="Previous"], section[dat
 section[data-framer-name="Message 1"] [data-framer-name="Previous"]:hover, section[data-framer-name="Message 1"] [data-framer-name="Next"]:hover { opacity: 1 !important; }
 section[data-framer-name="Message 1"] svg, section[data-framer-name="Message 1"] svg use { color: #fff !important; fill: #fff !important; stroke: #fff !important; }
 section[data-framer-name="Message 1"] svg { --1m973uw: #fff !important; }
+
+/* v16: workshop arrow inset, edge bleed, ring visibility */
+[data-framer-name="Notch"] { padding-right: 14px !important; }
+[data-framer-name="Arrow button"] { flex: none !important; }
+[data-framer-name="Workshop image"] { background: #101010 !important; }
+[data-framer-name="Workshop image"] img { transform: scale(1.01) !important; }
+[data-framer-name="Rotating ring"] { will-change: transform !important; }
+[data-framer-name="Marquee"] ul.cb-revealed { transform: none; }
